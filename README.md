@@ -1,5 +1,10 @@
 # LoanFlow AI
 
+[![CI](https://github.com/aakreety/ai-loan-workflow-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/aakreety/ai-loan-workflow-agent/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB)
+
 An AI-assisted loan review workflow with **human-in-the-loop approval**.
 A tool-calling review agent checks documents, affordability and lending policy,
 then recommends a decision. The final approval or rejection is always made by a person,
