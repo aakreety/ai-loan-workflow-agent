@@ -1,0 +1,23 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      # Set LLM_PROVIDER=openai and OPENAI_API_KEY to use an LLM; defaults to rule-based.
+      LLM_PROVIDER: ${LLM_PROVIDER:-rule-based}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - loanflow-data:/data
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  loanflow-data:
